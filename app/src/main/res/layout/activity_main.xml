@@ -239,6 +239,41 @@
 
         </TableLayout>
 
+        <!-- Sección para navegación a actividad de inicio -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Navegación"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Botón para ir a la actividad de inicio -->
+        <Button
+            android:id="@+id/btnIrAInicio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ir a Actividad de Inicio"
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp"
+            android:background="@android:color/holo_green_light"
+            android:textColor="@android:color/white"/>
+
+        <!-- TextView para mostrar el nombre de foto recibido -->
+        <TextView
+            android:id="@+id/tvNombreFoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="16sp"
+            android:textStyle="italic"
+            android:textColor="@android:color/holo_blue_dark"
+            android:layout_marginBottom="20dp"
+            android:visibility="gone"
+            android:padding="12dp"
+            android:background="@android:color/holo_blue_bright"/>
+
     </LinearLayout>
 
 </ScrollView>

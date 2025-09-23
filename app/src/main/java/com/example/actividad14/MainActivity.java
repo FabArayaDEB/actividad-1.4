@@ -1,12 +1,13 @@
 package com.example.actividad14;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.CalendarView;
-import android.widget.SeekBar;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -14,60 +15,42 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    private Button btnIrAInicio;
+    private TextView tvNombreFoto;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        // Configurar CalendarView
-        CalendarView calendarView = findViewById(R.id.calendarView);
-        calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
-            @Override
-            public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
-                String selectedDate = dayOfMonth + "/" + (month + 1) + "/" + year;
-                Toast.makeText(getApplicationContext(), "Fecha seleccionada: " + selectedDate,
-                        Toast.LENGTH_SHORT).show();
-            }
+        
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
         });
 
-        // Configurar SeekBar normal
-        SeekBar seekBar = findViewById(R.id.seekBar);
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                // Manejar cambio de progreso
-            }
+        // Inicializar vistas
+        btnIrAInicio = findViewById(R.id.btnIrAInicio);
+        tvNombreFoto = findViewById(R.id.tvNombreFoto);
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // Cuando inicia el toque
-            }
+        // Verificar si se recibió información de la actividad de inicio
+        Intent intent = getIntent();
+        if (intent.hasExtra("nombreFoto")) {
+            String nombreFoto = intent.getStringExtra("nombreFoto");
+            tvNombreFoto.setText("Nombre de foto recibido: " + nombreFoto);
+            tvNombreFoto.setVisibility(View.VISIBLE);
+        }
 
+        // Configurar botón para ir a la actividad de inicio
+        btnIrAInicio.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                Toast.makeText(MainActivity.this, "Progreso SeekBar: " + seekBar.getProgress(),
-                        Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // Configurar SeekBar discreto
-        SeekBar discreteSeekBar = findViewById(R.id.discreteSeekBar);
-        discreteSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                // Manejar cambio de progreso
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // Cuando inicia el toque
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                Toast.makeText(MainActivity.this, "Progreso SeekBar Discreto: " + seekBar.getProgress(),
-                        Toast.LENGTH_SHORT).show();
+            public void onClick(View v) {
+                // Crear Intent para navegar a la actividad de inicio
+                Intent intentInicio = new Intent(MainActivity.this, inicio.class);
+                startActivity(intentInicio);
+                
+                Toast.makeText(MainActivity.this, "Navegando a la actividad de inicio", Toast.LENGTH_SHORT).show();
             }
         });
     }
